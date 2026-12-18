@@ -1,5 +1,9 @@
-Welcome to the OpenSSL Project
-==============================
+HoneySSL
+========
+
+HoneySSL is a customized OpenSSL-based cryptographic and TLS toolkit. It retains
+OpenSSL's core TLS, DTLS, QUIC, and cryptographic-library foundations while
+applying a more focused build configuration.
 
 [![openssl logo]][www.openssl.org]
 
@@ -37,7 +41,28 @@ Table of Contents
 Overview
 ========
 
-The OpenSSL toolkit includes:
+HoneySSL is based on the OpenSSL toolkit and includes:
+
+- **libssl** — TLS, DTLS, and QUIC protocol implementations.
+- **libcrypto** — general-purpose cryptographic functionality.
+- **openssl** — command-line utilities for cryptographic operations and
+  protocol testing.
+
+HoneySSL build configuration
+----------------------------
+
+HoneySSL narrows the default build by excluding selected legacy algorithm
+subdirectories from the crypto build list. The excluded entries are MD2, MD4,
+MDC2, RIPEMD, Whirlpool, DES, RC2, RC4, RC5, IDEA, Blowfish (BF), CAST, SEED,
+and MD5.
+
+The top-level build configuration also omits the demos directory. The test
+build remains controlled separately by the existing tests configuration.
+
+These are build-configuration changes; they do not by themselves mean that
+source files have been deleted from the repository. Review the enabled
+algorithms and provider configuration before relying on a particular
+cryptographic capability.
 
 - **libssl**
   an implementation of all TLS protocol versions up to TLSv1.3 ([RFC 8446]),
@@ -154,11 +179,6 @@ available online.
 - [OpenSSL 4.0](https://docs.openssl.org/4.0/)
 - [OpenSSL 3.5](https://docs.openssl.org/3.5/)
 
-Demos
------
-
-There are numerous source code demos for using various OpenSSL capabilities in the
-[demos subfolder](./demos).
 
 Wiki
 ----
