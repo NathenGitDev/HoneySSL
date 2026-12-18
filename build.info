@@ -35,9 +35,6 @@ SUBDIRS=crypto ssl apps util fuzz providers doc
 IF[{- !$disabled{tests} -}]
   SUBDIRS=test
 ENDIF
-IF[{- !$disabled{demos} -}]
-  SUBDIRS=demos
-ENDIF
 SUBDIRS=exporters
 
 LIBS=libcrypto libssl
