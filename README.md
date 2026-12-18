@@ -5,8 +5,6 @@ HoneySSL is a customized OpenSSL-based cryptographic and TLS toolkit. It retains
 OpenSSL's core TLS, DTLS, QUIC, and cryptographic-library foundations while
 applying a more focused build configuration.
 
-[![openssl logo]][www.openssl.org]
-
 [![github actions ci badge]][github actions ci]
 [![Nightly OS Zoo ci badge](https://github.com/openssl/openssl/actions/workflows/os-zoo.yml/badge.svg?event=schedule)](https://github.com/openssl/openssl/actions/workflows/os-zoo.yml)
 [![Provider Compatibility](https://github.com/openssl/openssl/actions/workflows/provider-compatibility.yml/badge.svg)](https://github.com/openssl/openssl/actions/workflows/provider-compatibility.yml)
