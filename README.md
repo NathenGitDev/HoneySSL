@@ -1,281 +1,141 @@
-HoneySSL
-========
-
-HoneySSL is a customized OpenSSL-based cryptographic and TLS toolkit. It retains
-OpenSSL's core TLS, DTLS, QUIC, and cryptographic-library foundations while
-applying a more focused build configuration.
-
-[![github actions ci badge]][github actions ci]
-[![Nightly OS Zoo ci badge](https://github.com/openssl/openssl/actions/workflows/os-zoo.yml/badge.svg?event=schedule)](https://github.com/openssl/openssl/actions/workflows/os-zoo.yml)
-[![Provider Compatibility](https://github.com/openssl/openssl/actions/workflows/provider-compatibility.yml/badge.svg)](https://github.com/openssl/openssl/actions/workflows/provider-compatibility.yml)
-[![Quic Interop](https://github.com/openssl/openssl/actions/workflows/run_quic_interop.yml/badge.svg)](https://github.com/openssl/openssl/actions/workflows/run_quic_interop.yml)
-[![Daily checks](https://github.com/openssl/openssl/actions/workflows/run-checker-daily.yml/badge.svg?event=schedule)](https://github.com/openssl/openssl/actions/workflows/run-checker-daily.yml)
-[![LFX Health Score](https://insights.linuxfoundation.org/api/badge/health-score?project=openssl)](https://insights.linuxfoundation.org/project/openssl)
-
-OpenSSL is a robust, commercial-grade, full-featured Open Source Toolkit
-for the Transport Layer Security (TLS, formerly SSL), Datagram TLS (DTLS), and QUIC protocols.
-
-The protocol implementations are based on a full-strength general purpose
-cryptographic library, which can also be used stand-alone. Also included is a
-cryptographic module validated to conform with FIPS standards.
-
-OpenSSL is descended from the SSLeay library developed by Eric A. Young
-and Tim J. Hudson.
-
-The official Home Page of the OpenSSL Project is [www.openssl.org].
-
-Table of Contents
-=================
-
- - [Overview](#overview)
- - [Download](#download)
- - [Build and Install](#build-and-install)
- - [Documentation](#documentation)
- - [License](#license)
- - [Support](#support)
- - [Contributing](#contributing)
- - [Legalities](#legalities)
-
-Overview
-========
-
-HoneySSL is based on the OpenSSL toolkit and includes:
-
-- **libssl** — TLS, DTLS, and QUIC protocol implementations.
-- **libcrypto** — general-purpose cryptographic functionality.
-- **openssl** — command-line utilities for cryptographic operations and
-  protocol testing.
-
-HoneySSL build configuration
-----------------------------
-
-HoneySSL narrows the default build by excluding selected legacy algorithm
-subdirectories from the crypto build list. The excluded entries are MD2, MD4,
-MDC2, RIPEMD, Whirlpool, DES, RC2, RC4, RC5, IDEA, Blowfish (BF), CAST, SEED,
-and MD5.
-
-The top-level build configuration also omits the demos directory. The test
-build remains controlled separately by the existing tests configuration.
-
-These are build-configuration changes; they do not by themselves mean that
-source files have been deleted from the repository. Review the enabled
-algorithms and provider configuration before relying on a particular
-cryptographic capability.
-
-- **libssl**
-  an implementation of all TLS protocol versions up to TLSv1.3 ([RFC 8446]),
-  DTLS protocol versions up to DTLSv1.3 ([RFC 9147]) and
-  the QUIC version 1 protocol ([RFC 9000]).
+# HoneySSL
 
-- **libcrypto**
-  a full-strength general purpose cryptographic library. It constitutes the
-  basis of the TLS implementation, but can also be used independently.
+**A focused TLS and cryptography toolkit built from the OpenSSL codebase.**
 
-- **openssl**
-  the OpenSSL command line tool, a Swiss Army knife for cryptographic tasks,
-  testing and analyzing. It can be used for
-  - creation of key parameters
-  - creation of X.509 certificates, CSRs and CRLs
-  - calculation of message digests
-  - encryption and decryption
-  - SSL/TLS/DTLS and client and server tests
-  - QUIC client tests
-  - handling of S/MIME signed or encrypted mail
-  - and more...
+HoneySSL is a customized OpenSSL-derived project focused on a deliberately
+curated build configuration. It retains the upstream project's core
+cryptographic library and secure-communications architecture while removing
+selected legacy algorithm build directories and excluding the demos directory
+from the top-level build.
 
-Download
-========
+> **Project status:** HoneySSL is a modified OpenSSL codebase, not a
+> cryptographic implementation written from scratch. Its capabilities,
+> compatibility, and security properties depend on the source revision,
+> configuration, providers, and build options in use.
 
-For Production Use
-------------------
+---
 
-Source code tarballs of the official releases can be downloaded from
-[openssl-library.org/source/](https://openssl-library.org/source/).
-The OpenSSL project does not distribute the toolkit in binary form.
+## What HoneySSL provides
 
-However, for a large variety of operating systems precompiled versions
-of the OpenSSL toolkit are available. In particular, on Linux and other
-Unix operating systems, it is normally recommended to link against the
-precompiled shared libraries provided by the distributor or vendor.
+HoneySSL inherits the main components of its OpenSSL foundation:
 
-We also maintain a list of third parties that produce OpenSSL binaries for
-various Operating Systems (including Windows) on the [Binaries] page on our
-wiki.
+| Component | Purpose |
+| --- | --- |
+| **libssl** | TLS, DTLS, and QUIC protocol implementation |
+| **libcrypto** | General-purpose cryptographic primitives and supporting APIs |
+| **OpenSSL command-line application** | Command-line utilities for keys, certificates, digests, encryption, and protocol testing |
 
-For Testing and Development
----------------------------
+The upstream codebase includes support for TLS up to TLS 1.3, DTLS up to
+DTLS 1.3, and QUIC version 1. Actual availability depends on the selected
+configuration and enabled components.
 
-Although testing and development could in theory also be done using
-the source tarballs, having a local copy of the git repository with
-the entire project history gives you much more insight into the
-code base.
+## HoneySSL build profile
 
-The main OpenSSL Git repository is private.
-There is a public GitHub mirror of it at [github.com/openssl/openssl],
-which is updated automatically from the former on every commit.
+HoneySSL applies a narrower build configuration than an unmodified upstream
+checkout.
 
-A local copy of the Git repository can be obtained by cloning it from
-the GitHub mirror using
+### Excluded legacy algorithm directories
 
-    git clone https://github.com/openssl/openssl.git
+The following entries have been removed from the crypto `SUBDIRS` build list:
 
-If you intend to contribute to OpenSSL, either to fix bugs or contribute
-new features, you need to fork the GitHub mirror and clone your public fork
-instead.
+- MD2
+- MD4
+- MDC2
+- RIPEMD
+- Whirlpool
+- DES
+- RC2
+- RC4
+- RC5
+- IDEA
+- Blowfish (BF)
+- CAST
+- SEED
+- MD5
 
-    git clone https://github.com/yourname/openssl.git
+This is a build-system change. It does **not** mean the corresponding source
+files have been erased from the repository, nor does it alone prove that every
+related implementation or provider entry is unavailable in every build.
 
-This is necessary because all development of OpenSSL nowadays is done via
-GitHub pull requests. For more details, see [Contributing](#contributing).
+### Demos excluded
 
-Build and Install
-=================
+The top-level build no longer adds the `demos` directory. The test directory
+remains separately controlled by the existing tests build option.
 
-After obtaining the Source, have a look at the [INSTALL](INSTALL.md) file for
-detailed instructions about building and installing OpenSSL. For some
-platforms, the installation instructions are amended by a platform specific
-document.
+## Getting the source
 
- * [Notes for UNIX-like platforms](NOTES-UNIX.md)
- * [Notes for Android platforms](NOTES-ANDROID.md)
- * [Notes for Windows platforms](NOTES-WINDOWS.md)
- * [Notes for the DOS platform with DJGPP](NOTES-DJGPP.md)
- * [Notes for the OpenVMS platform](NOTES-VMS.md)
- * [Notes on Perl](NOTES-PERL.md)
- * [Notes on Valgrind](NOTES-VALGRIND.md)
+Clone the HoneySSL repository:
 
-Specific notes on upgrading to OpenSSL 3.x from previous versions can be found
-in the [ossl-guide-migration(7ossl)] manual page.
+```sh
+git clone https://github.com/NathenGitDev/HoneySSL.git
+cd HoneySSL
+```
 
-Documentation
-=============
+HoneySSL is distributed here as source code. No prebuilt binary package is
+documented by this repository.
 
-README Files
-------------
+## Building
 
-There are some README.md files in the top level of the source distribution
-containing additional information on specific topics.
+HoneySSL follows the build system and platform requirements of its OpenSSL
+codebase. Start with the repository's [INSTALL.md](INSTALL.md) for the
+supported configuration, build, and installation process.
 
- * [Information about the OpenSSL QUIC protocol implementation](README-QUIC.md)
- * [Information about the OpenSSL Provider architecture](README-PROVIDERS.md)
- * [Information about using the OpenSSL FIPS validated module](README-FIPS.md)
+Platform-specific notes:
 
-The OpenSSL Guide
------------------
+- [Windows](NOTES-WINDOWS.md)
+- [Unix-like systems](NOTES-UNIX.md)
+- [Android](NOTES-ANDROID.md)
+- [OpenVMS](NOTES-VMS.md)
+- [DOS with DJGPP](NOTES-DJGPP.md)
 
-There are some tutorial and introductory pages on some important OpenSSL topics
-within the [OpenSSL Guide].
+The build configuration can affect which algorithms and features are
+available. Review the generated configuration and build output rather than
+assuming every upstream feature is enabled.
 
-Manual Pages
-------------
+## Documentation
 
-The manual pages for the master branch and all current stable releases are
-available online.
+HoneySSL retains much of the upstream documentation. These references explain
+the underlying architecture and inherited functionality:
 
-- [OpenSSL master](https://docs.openssl.org/master/)
-- [OpenSSL 4.1](https://docs.openssl.org/4.1/)
-- [OpenSSL 4.0](https://docs.openssl.org/4.0/)
-- [OpenSSL 3.5](https://docs.openssl.org/3.5/)
+- [QUIC implementation](README-QUIC.md)
+- [Provider architecture](README-PROVIDERS.md)
+- [FIPS module documentation](README-FIPS.md)
+- [Upstream OpenSSL documentation](https://docs.openssl.org/)
 
+Upstream documentation describes the OpenSSL project generally; it should not
+be read as a guarantee that every documented feature is enabled in HoneySSL.
 
-Wiki
-----
+## Compatibility and security
 
-There is a [GitHub Wiki] which is currently not very active.
+HoneySSL inherits a substantial amount of code and design from OpenSSL.
+Changes to the build configuration can affect compatibility with applications
+that expect particular algorithms or providers.
 
-License
-=======
+- Do not assume a disabled build directory has been physically removed.
+- Verify the algorithms and providers available in your actual build.
+- Keep the source revision and build configuration documented.
+- Do not treat removal of legacy algorithms as a substitute for security
+  review, testing, or correct application-level cryptographic design.
 
-OpenSSL is licensed under the Apache License 2.0, which means that
-you are free to get and use it for commercial and non-commercial
-purposes as long as you fulfill its conditions.
+HoneySSL should undergo its own build, interoperability, and security testing
+before being used in production environments.
 
-See the [LICENSE.txt](LICENSE.txt) file for more details.
+## Contributing
 
-Support
-=======
+Changes and improvements specific to HoneySSL should be made in this
+repository. Please review [CONTRIBUTING.md](CONTRIBUTING.md) before submitting
+a contribution.
 
-There are various ways to get in touch. The correct channel depends on
-your requirement. See the [SUPPORT](SUPPORT.md) file for more details.
+## License and upstream acknowledgements
 
-Contributing
-============
+HoneySSL is based on the OpenSSL project and retains its upstream licensing
+and attribution requirements. Review [LICENSE.txt](LICENSE.txt) before using,
+modifying, or redistributing this code.
 
-If you are interested and willing to contribute to the OpenSSL project,
-please take a look at the [CONTRIBUTING](CONTRIBUTING.md) file.
+The inherited source includes contributions from the OpenSSL Project Authors
+and the original SSLeay authors, Eric A. Young and Tim J. Hudson. HoneySSL is
+not an official OpenSSL project or release.
 
-Legalities
-==========
-
-A number of nations restrict the use or export of cryptography. If you are
-potentially subject to such restrictions, you should seek legal advice before
-attempting to develop or distribute cryptographic code.
-
-Copyright
-=========
-
-Copyright (c) 1998-2026 The OpenSSL Project Authors
-
-Copyright (c) 1995-1998 Eric A. Young, Tim J. Hudson
-
-All rights reserved.
-
-<!-- Links  -->
-
-[www.openssl.org]:
-    <https://www.openssl.org>
-    "OpenSSL Homepage"
-
-[github.com/openssl/openssl]:
-    <https://github.com/openssl/openssl>
-    "OpenSSL GitHub Mirror"
-
-[GitHub Wiki]:
-    <https://github.com/openssl/openssl/wiki>
-    "OpenSSL Wiki"
-
-[ossl-guide-migration(7ossl)]:
-    <https://docs.openssl.org/master/man7/ossl-guide-migration>
-    "OpenSSL Migration Guide"
-
-[RFC 8446]:
-     <https://tools.ietf.org/html/rfc8446>
-
-[RFC 6347]:
-     <https://tools.ietf.org/html/rfc6347>
-
-[RFC 9000]:
-     <https://tools.ietf.org/html/rfc9000>
-
-[RFC 9147]:
-    <https://tools.ietf.org/html/rfc9147>
-
-[Binaries]:
-    <https://github.com/openssl/openssl/wiki/Binaries>
-    "List of third party OpenSSL binaries"
-
-[OpenSSL Guide]:
-    <https://docs.openssl.org/master/man7/ossl-guide-introduction>
-    "An introduction to OpenSSL"
-
-<!-- Logos and Badges -->
-
-[openssl logo]:
-    doc/images/openssl.svg
-    "OpenSSL Logo"
-
-[github actions ci badge]:
-    <https://github.com/openssl/openssl/workflows/GitHub%20CI/badge.svg>
-    "GitHub Actions CI Status"
-
-[github actions ci]:
-    <https://github.com/openssl/openssl/actions/workflows/ci.yml>
-    "GitHub Actions CI"
-
-[appveyor badge]:
-    <https://ci.appveyor.com/api/projects/status/8e10o7xfrg73v98f/branch/master?svg=true>
-    "AppVeyor Build Status"
-
-[appveyor jobs]:
-    <https://ci.appveyor.com/project/openssl/openssl/branch/master>
-    "AppVeyor Jobs"
+For details about the upstream project, visit
+[openssl.org](https://www.openssl.org/) and the
+[OpenSSL source repository](https://github.com/openssl/openssl).
